@@ -702,12 +702,16 @@ private static IEnumerable<Override> Filter(IEnumerable<Override> overrides, int
 ```
 
 ```csharp
-// ✅ idiomatic — the names say what the comments said
-private static IEnumerable<Override> OverridesOnSite(IEnumerable<Override> overrides, int siteId) =>
+// ✅ idiomatic — the method and parameter names together say what the comments said
+private static IEnumerable<Override> GetOverridesWithValue(IEnumerable<Override> overrides, int siteId) =>
     overrides.Where(o => o.HasValueForKey(KeyFor(siteId)));
 ```
 
 **Notes:**
+- Read the name together with its parameters. `GetUrlOverrideValues(overrides,
+  urlPropertyCodes, siteId)` already says "for the site", so don't repeat a
+  parameter in the method name (`GetUrlOverrideValuesOnSite`). Name the
+  parameters so the call reads as the explanation: `siteId`, not `id`.
 - Write `///` only on public API that other assemblies or teams call, where
   the summary states a contract the signature can't: units, side effects,
   thrown exceptions. Never on private or internal members.
