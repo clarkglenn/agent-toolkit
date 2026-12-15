@@ -682,3 +682,43 @@ something (call a different method, raise different events) rather than
 result readable (`var subtotal = ...; var tax = ...; var total = subtotal +
 tax;`) are good practice, not a violation — the rule targets *reassignment*
 across branches, not *introducing* named values.
+
+---
+
+## §17 Make code read without comments
+
+**Intent:** a comment that explains what code does, or why its shape is
+surprising, is a sign the code should say it instead. Comments drift from
+the code they describe, and the compiler never checks them. Before writing
+a comment, try a clearer name, an extracted method, a named local, or a type
+that holds the rule.
+
+```csharp
+// ❌ bad — summaries restate the name, a comment carries the rule
+/// <summary>Keeps only the overrides that apply to the site.</summary>
+private static IEnumerable<Override> Filter(IEnumerable<Override> overrides, int siteId) =>
+    // A dictionary override only overrides the keys it has
+    overrides.Where(o => Parse(o.Value) is not { } keys || keys.ContainsKey(KeyFor(siteId)));
+```
+
+```csharp
+// ✅ idiomatic — the names say what the comments said
+private static IEnumerable<Override> OverridesOnSite(IEnumerable<Override> overrides, int siteId) =>
+    overrides.Where(o => o.HasValueForKey(KeyFor(siteId)));
+```
+
+**Notes:**
+- Write `///` only on public API that other assemblies or teams call, where
+  the summary states a contract the signature can't: units, side effects,
+  thrown exceptions. Never on private or internal members.
+- Write a comment only for a constraint the code can't express: behaviour
+  forced by an external system, vendor, platform or protocol, or a link to
+  the issue that explains it.
+- Don't match the comment density of the file you edit. Existing summaries
+  are not a style to copy; follow the file's naming and structure instead.
+- A domain rule lives in a name (`HasValueForKey`, `InheritsMissingKeys`)
+  or a test, and in the docs when readers outside the code need it.
+
+**Over-engineering:** don't contort a name to avoid one honest sentence
+about an external constraint. A short comment with a link beats a
+40-character method name that still doesn't explain the vendor quirk.

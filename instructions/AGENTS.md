@@ -29,8 +29,16 @@ Check the changed behavior through its normal entry point. Run focused builds or
 
 Explain consequential decisions, material assumptions, and effects on callers, stored data, or configuration. Mention alternatives only when they clarify a trade-off. Report what passed, what remains unverified, and which performance effects were measured or expected.
 
-## Default Codex workflow
+## Default workflow
 
-At the start of each new Codex session, use the `load` skill to load the
-`pstack` group once. Then read `~/.codex/skills/poteto-mode/SKILL.md`
-and follow Poteto Mode by default unless I ask for a different workflow.
+At the start of each new session, in every harness, load the `pstack` group
+once and follow GG Mode (Poteto Mode plus the C# and design skills) by default
+unless I ask for a different workflow.
+
+- In Codex: use the `load` skill for `pstack`, then read
+  `~/.codex/skills/poteto-mode/SKILL.md`.
+- In Claude Code: invoke the `gg-mode` skill, and load `pstack` with the
+  `mcp__cs__load` tool when it is available, otherwise the `load` skill.
+
+Always load GG Mode at the start of a session, even for a trivial task. On a one-line
+answer, a lookup, or a small mechanical edit, apply fewer principles.

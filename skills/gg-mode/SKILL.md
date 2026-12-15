@@ -13,6 +13,7 @@ Use the pstack references loaded for this session. If they are unavailable, load
 |---|---|
 | Planning an addition, refactor, or rewrite in any language | `principle-subtract-before-you-add` |
 | Reading, writing, or reviewing `**/*.cs` | `csharp-best-practices` |
+| Finishing C# changes, before reporting them done | `no-comments` on the diff |
 | One change ripples across modules, or callers reach through an object for its data | `design-principles` |
 | C# callers repeat a lookup, spell out a domain rule, or navigate several properties to answer a domain question | [Name Domain Operations](references/name-domain-operations.md) |
 | A subtype breaks a caller, an interface forces unused members, or independent providers need an extension point | `solid-principles` |

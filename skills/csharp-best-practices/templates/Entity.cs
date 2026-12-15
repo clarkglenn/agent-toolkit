@@ -96,7 +96,6 @@ public sealed class Order : IEquatable<Order>
 
     public override string ToString() => $"Order(Id={Id}, Status={Status}, Total={Total})";
 
-    /// Entity equality is by identity, never by field contents.
     public bool Equals(Order? other) => other is not null && Id == other.Id;
     public override bool Equals(object? obj) => Equals(obj as Order);
     public override int GetHashCode() => Id.GetHashCode();

@@ -29,6 +29,7 @@ Open the matching section of `references/idioms.md` for a worked example. For en
 | `record` vs `class` vs `struct`/`record struct` vs `interface` indecision | Decision rule | idioms.md §14 |
 | `foreach`/`for` builds up a filtered/sorted/projected list with a temp variable | Prefer a LINQ pipeline (`Where`/`Select`/`OrderBy`/...) | idioms.md §15 |
 | `if/else`/`switch` statement assigns into a shared mutable local across branches | `switch` expression / pattern matching, one assignment per local | idioms.md §16 |
+| About to write a comment or `///` summary to explain code | A clearer name, extracted method, named local or type instead; `///` only on public API contracts | idioms.md §17 |
 | New type, modeling a domain value | Value object template | templates/ValueObject.cs |
 | New type with identity/lifecycle | Entity template | templates/Entity.cs |
 
