@@ -8,6 +8,10 @@
     {
       "name": "herdr-test-pane",
       "source": "./plugins/herdr-test-pane"
+    },
+    {
+      "name": "agent-status",
+      "source": "./plugins/agent-status"
     }
   ]
 }

@@ -1,0 +1,6 @@
+{
+  "name": "agent-status",
+  "version": "0.1.0",
+  "description": "A pane that shows what a long-running session is doing: running commands with elapsed time, subagents, what it waits for and a live log tail.",
+  "types": "./types/index.d.ts"
+}
