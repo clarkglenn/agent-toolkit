@@ -1,0 +1,4 @@
+# Match skills/.skillignore when installing from the repository root.
+team
+lang-template
+plugins

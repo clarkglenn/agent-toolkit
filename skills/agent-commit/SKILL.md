@@ -23,6 +23,13 @@ an amend, inspect the existing commit as well. Omit abandoned approaches unless
 they explain a remaining tradeoff. Ground the motivation in collected evidence;
 if it is missing, recover it from available context rather than inventing it.
 
+## When creating a commit
+
+Check the working tree, index and recent history first. Stage only the requested
+changes. Review the staged diff for unrelated edits, secrets and private files.
+Preserve existing staging for other work. After committing, verify the recorded
+message, file list and remaining status. Push only when requested.
+
 ## Write fluent, concise prose
 
 - Start with a short, specific, imperative subject describing the outcome.
