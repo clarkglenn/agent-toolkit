@@ -1,21 +1,11 @@
 ---
 name: security-web
 description: >-
-  Web application security review for ASP.NET Core / C# stacks, frontend and
-  backend: XSS and output encoding, CSRF/antiforgery, clickjacking, secrets
-  leaking into client bundles, authn/authz and IDOR, injection (SQL via EF
-  Core/Dapper/ADO.NET, command, LDAP), SSRF, mass assignment/overposting,
-  insecure deserialization (`BinaryFormatter`), file upload, path traversal,
-  security headers and cookie flags, and NuGet dependency/supply-chain risk.
-  Includes targeted rules for ASP.NET Core (Minimal APIs, Controllers, Razor
-  Pages, model binding, antiforgery, configuration/secrets), Blazor (Server
-  circuit/SignalR vs WebAssembly's fully client-visible bundle, `MarkupString`,
-  `IJSRuntime`), EF Core (`FromSqlRaw`/`FromSqlInterpolated`/`ExecuteSqlRaw`/
-  `ExecuteSqlInterpolated`, `[Bind]`/DTO overposting), and Azure Functions
-  (`AuthorizationLevel`, HTTP triggers, bindings as input). Use when reviewing
-  or writing web code for vulnerabilities, triaging a security finding, or
-  answering "is this exploitable / how do I fix it" questions. Ships
-  secure-default config templates and a finding report format.
+  Use when writing or reviewing ASP.NET Core, Blazor, EF Core or Azure Functions
+  web code for security issues, or when triaging a finding. Covers authentication,
+  authorization, IDOR, XSS, CSRF, injection, SSRF, unsafe uploads, deserialization,
+  overposting, secrets, cookies, headers and NuGet dependencies. Includes secure
+  configuration templates and a finding report format.
 ---
 
 # Web Application Security Review

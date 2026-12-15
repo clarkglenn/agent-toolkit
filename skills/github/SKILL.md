@@ -42,12 +42,13 @@ Keep branches short-lived. Open the PR early, even as draft.
 
 ## Commits — Conventional Commits, kept honest
 
-Format:
+Use [agent-commit](../agent-commit/SKILL.md) for the rationale, verification
+and staging checks. Follow repository conventions for the subject.
 
 ```
 <type>(<optional scope>): <imperative summary, lower-case, no period>
 
-<body — what changed and why, wrapped at ~72 cols>
+<body — why, what changed and verification, wrapped at 72 columns>
 
 <footer — refs, breaking changes>
 ```
@@ -90,7 +91,7 @@ work in-request risks tripping the timeout, so the handler now:
 The pings insert stays before the outer try/catch so an error path
 always has a row to mark.
 
-Refs STORY-003
+Refs #123
 ```
 
 **Example — bad (don't):**

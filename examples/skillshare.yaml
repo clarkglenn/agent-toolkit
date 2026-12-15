@@ -1,0 +1,19 @@
+sources:
+  skills: ~/vcs/agent-toolkit/skills
+  agents: ~/vcs/agent-toolkit/agents
+mode: merge
+targets:
+  claude:
+    skills:
+      path: ~/.claude/skills
+    agents:
+      path: ~/.claude/agents
+  codex:
+    skills:
+      path: ~/.codex/skills
+extras:
+  - name: toolkit-codex-agents
+    source: ~/vcs/agent-toolkit/codex-agents
+    targets:
+      - path: ~/.codex/agents
+        mode: merge
