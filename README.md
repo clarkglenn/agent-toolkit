@@ -53,6 +53,11 @@ Open a new session in either tool. To update, run `git pull --ff-only` in the
 checkout and sync again. Merge mode preserves local overrides. Check the sync
 warnings if a skill still shows an older version.
 
+If Skillshare warns that Claude's skill listing exceeds its budget, Claude
+can omit some descriptions. You can still call skills by name. Run
+`skillshare analyze claude -g` to see the estimate before adjusting the
+[listing budget](skills/skillshare/references/targets.md#skill-listing-limit).
+
 Already using `coding-agents`? Keep the directory and Skillshare paths in place.
 Run `git remote set-url origin https://github.com/clarkglenn/agent-toolkit.git`
 in that checkout. This repo also includes the former `clarkglenn-agent`
